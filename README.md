@@ -85,4 +85,73 @@ Aucun composant exporté critique identifié
 * Le fichier `app.jar` a été généré avec succès pour une analyse complémentaire
   <img width="1493" height="464" alt="image" src="https://github.com/user-attachments/assets/a0e7e6f2-2a35-44c8-a09e-be76fb433761" />
 
+--- 
+
+
+  ## Questions guidées
+
+### 1. Permissions excessives
+
+Aucune permission excessive n’a été identifiée dans cette application.
+L’application étant simple (crackme), elle ne requiert pas d’accès particulier aux ressources sensibles.
+
+---
+
+### 2. Composant exporté exploitable
+
+Aucun composant exporté critique n’a été identifié.
+De manière générale, un composant exporté pourrait être exploité par une application malveillante pour lancer des activités ou services sans autorisation, entraînant des actions non prévues.
+
+---
+
+### 3. URL en clair
+
+Aucune URL en clair n’a été trouvée.
+Si c’était le cas, il serait recommandé d’utiliser HTTPS, d’éviter le hardcoding et de stocker les endpoints côté serveur ou dans une configuration sécurisée.
+
+---
+
+### 4. Obfuscation et analyse statique
+
+L’obfuscation complique l’analyse en rendant les noms de classes et méthodes illisibles.
+Cependant, certaines parties restent généralement accessibles :
+
+* les chaînes de caractères
+* les ressources (XML)
+* la logique globale de l’application
+
+---
+
+### 5. Token : mémoire vs SharedPreferences
+
+Un token en mémoire est temporaire et disparaît à la fermeture de l’application.
+Un token dans SharedPreferences est persistant et peut être extrait, ce qui représente un risque plus élevé.
+
+---
+
+### 6. android:allowBackup="true"
+
+Ce paramètre permet l’extraction des données de l’application via des sauvegardes.
+Le risque est une fuite d’informations sensibles.
+Correction :
+
+```xml
+android:allowBackup="false"
+```
+
+---
+
+### 7. exported="true" vs intent-filter
+
+Un composant avec `exported="true"` est explicitement accessible.
+Un composant avec un intent-filter sans attribut `exported` peut être implicitement exposé, ce qui augmente le risque car moins visible.
+
+---
+
+### 8. WebView.setJavaScriptEnabled(true)
+
+Activer JavaScript dans une WebView augmente les risques d’attaques (XSS, injection).
+Il est recommandé de limiter son usage et de sécuriser les contenus chargés.
+
+
 
