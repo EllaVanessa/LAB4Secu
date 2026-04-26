@@ -70,9 +70,19 @@ Actions prioritaires recommandées :
 <img width="1918" height="877" alt="image" src="https://github.com/user-attachments/assets/500953fd-2d9f-4683-afe4-cc67059765b4" />
 
 ---
+### Annexes
+Permissions demandées
+Aucune permission critique identifiée dans cette analyse
+Composants exportés
+Aucun composant exporté critique identifié
+
+---
 
 
 ### Autres éléments 
 
 * Le code est facilement décompilable, indiquant une absence d’obfuscation efficace
 * Le fichier `app.jar` a été généré avec succès pour une analyse complémentaire
+  <img width="1493" height="464" alt="image" src="https://github.com/user-attachments/assets/a0e7e6f2-2a35-44c8-a09e-be76fb433761" />
+
+
